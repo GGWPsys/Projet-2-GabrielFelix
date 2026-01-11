@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="felix.MainWindow"
+        Title="Magic Deck Builder" Width="900" Height="650">
+    
+    <Grid ColumnDefinitions="*, 1.5*">
+        <StackPanel Grid.Column="0" Margin="10" Spacing="10">
+            <TextBlock Text="Nom de la carte (Anglais) :" FontWeight="Bold"/>
+            <TextBox Name="SearchInput" Watermark="Ex: Black Lotus"/>
+            <Button Content="Rechercher" Click="OnSearchClick" HorizontalAlignment="Stretch"/>
+            
+            <ListBox Name="ResultList" Height="150" SelectionChanged="OnResultSelectionChanged"/>
+            
+            <TextBlock Text="Aperçu :" FontWeight="Bold" Margin="0,10,0,0"/>
+            <Image Name="CardPreview" Height="250"/>
+            <Button Content="Ajouter au Deck >>" Click="OnAddToDeckClick" Background="Green" HorizontalAlignment="Stretch"/>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Margin="10" Spacing="10" Background="#f0f0f0">
+            <TextBlock Text="Mon Deck Actuel" FontSize="20" HorizontalAlignment="Center"/>
+            <ListBox Name="DeckList" Height="400"/>
+            
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20">
+                <Button Content="Supprimer" Click="OnRemoveClick" Background="Red"/>
+                <Button Content="Sauvegarder" Click="OnSaveClick"/>
+                <Button Content="Charger" Click="OnLoadClick"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
